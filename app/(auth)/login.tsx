@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 import { FormInput } from '../../src/components/FormInput';
 import { PrimaryButton } from '../../src/components/PrimaryButton';
 import { Screen } from '../../src/components/Screen';
@@ -27,23 +27,18 @@ export default function LoginScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.container}
       >
-        <View style={styles.hero}>
-          <View style={styles.logoMark}>
-            <Text style={styles.logoMarkText}>M</Text>
-          </View>
-          <Text style={styles.logo}>MentorMate</Text>
-          <Text style={styles.subtitle}>Doğru mentorla doğru konuyu bul.</Text>
-          <View style={styles.signalRow}>
-            <Text style={styles.signal}>Mentorlar</Text>
-            <Text style={styles.signal}>Konular</Text>
-            <Text style={styles.signal}>Müzakere</Text>
-          </View>
+        <View style={styles.logoSection}>
+          <Image
+            source={require('../../assets/mmLogo.png')}
+            resizeMode="contain"
+            style={styles.logoImage}
+          />
         </View>
 
         <View style={styles.card}>
           <View>
-            <Text style={styles.cardTitle}>Hoş geldin</Text>
-            <Text style={styles.cardSubtitle}>Devam etmek için MentorMate hesabınla giriş yap.</Text>
+            <Text style={styles.cardTitle}>Giriş yap</Text>
+            <Text style={styles.cardSubtitle}>Mentorluk akışına devam et.</Text>
           </View>
           <FormInput
             label="Kullanıcı ID"
@@ -71,74 +66,34 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    padding: spacing.lg,
-    gap: spacing.xl,
-  },
-  hero: {
     alignItems: 'center',
-    backgroundColor: colors.backgroundDeep,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
     padding: spacing.xl,
-    gap: spacing.sm,
-    ...shadows.soft,
+    gap: spacing.xl,
+    backgroundColor: colors.background,
   },
-  logoMark: {
-    width: 76,
-    height: 76,
-    borderRadius: 22,
-    backgroundColor: colors.surface,
+  logoSection: {
     alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    marginBottom: spacing.xs,
+    width: '100%',
   },
-  logoMarkText: {
-    color: colors.primary,
-    fontSize: 34,
-    fontWeight: '900',
-  },
-  logo: {
-    color: colors.textStrong,
-    fontSize: 34,
-    fontWeight: '900',
-  },
-  subtitle: {
-    color: colors.muted,
-    fontSize: 15,
-  },
-  signalRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-  },
-  signal: {
-    backgroundColor: colors.surface,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: colors.border,
-    color: colors.primaryDark,
-    fontSize: 12,
-    fontWeight: '800',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+  logoImage: {
+    width: '82%',
+    maxWidth: 300,
+    height: 210,
   },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: spacing.lg,
+    padding: spacing.xl,
     gap: spacing.lg,
+    width: '100%',
+    maxWidth: 420,
     ...shadows.soft,
   },
   cardTitle: {
     color: colors.textStrong,
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '900',
   },
   cardSubtitle: {
