@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, ViewStyle } from 'react-native';
 import { colors } from '../theme/colors';
-import { shadows } from '../theme/shadows';
 
 type PrimaryButtonProps = {
   children: ReactNode;
@@ -30,16 +29,20 @@ export function PrimaryButton({ children, onPress, variant = 'primary', style }:
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
-    borderRadius: 14,
+    minHeight: 52,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
   primary: {
-    backgroundColor: colors.primary,
-    ...shadows.button,
+    backgroundColor: '#0F8FE3',
+    shadowColor: colors.primaryDark,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.16,
+    shadowRadius: 20,
+    elevation: 0,
   },
   soft: {
     backgroundColor: colors.primarySoft,
@@ -48,8 +51,6 @@ const styles = StyleSheet.create({
   },
   outline: {
     backgroundColor: colors.surface,
-    borderColor: colors.borderStrong,
-    borderWidth: 1,
   },
   ghost: {
     backgroundColor: 'transparent',
@@ -66,7 +67,7 @@ const styles = StyleSheet.create({
   text: {
     color: colors.surface,
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '700',
     textAlign: 'center',
   },
   textDark: {

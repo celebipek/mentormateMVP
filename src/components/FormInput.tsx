@@ -13,6 +13,8 @@ export function FormInput({ label, style, ...props }: FormInputProps) {
     <View style={styles.group}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
+        {...props}
+        underlineColorAndroid="transparent"
         placeholderTextColor={colors.mutedSoft}
         onBlur={(event) => {
           setFocused(false);
@@ -23,7 +25,6 @@ export function FormInput({ label, style, ...props }: FormInputProps) {
           props.onFocus?.(event);
         }}
         style={[styles.input, focused && styles.inputFocused, style]}
-        {...props}
       />
     </View>
   );
@@ -36,20 +37,17 @@ const styles = StyleSheet.create({
   label: {
     color: colors.textStrong,
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   input: {
     minHeight: 52,
     borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.primaryMist,
+    backgroundColor: 'rgba(255,255,255,0.62)',
     paddingHorizontal: 14,
     color: colors.text,
     fontSize: 15,
   },
   inputFocused: {
-    borderColor: colors.primary,
-    backgroundColor: colors.surface,
+    backgroundColor: 'rgba(255,255,255,0.9)',
   },
 });

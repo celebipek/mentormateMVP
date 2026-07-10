@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '../../../src/components/Avatar';
 import { Badge } from '../../../src/components/Badge';
@@ -15,6 +15,20 @@ export default function ProfileScreen() {
   const profile = useAppStore((state) => state.profile);
   const updateProfile = useAppStore((state) => state.updateProfile);
   const [draft, setDraft] = useState(profile);
+
+  const completion = useMemo(() => {
+    const fields = [
+      draft.firstName,
+      draft.lastName,
+      draft.nickname,
+      draft.title,
+      draft.location,
+      draft.bio,
+      draft.skills.length > 0 ? 'skills' : '',
+    ];
+
+    return Math.round((fields.filter(Boolean).length / fields.length) * 100);
+  }, [draft]);
 
   const toggleSkill = (skillId: string) => {
     const exists = draft.skills.some((skill) => skill.id === skillId);
@@ -34,31 +48,59 @@ export default function ProfileScreen() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <Avatar name={`${draft.firstName} ${draft.lastName}`} size={62} />
-          <View style={styles.headerText}>
-            <Text style={styles.title}>{draft.firstName} {draft.lastName}</Text>
-            <Text style={styles.subtitle}>@{draft.nickname} - {draft.title}</Text>
+        <View style={styles.profileHero}>
+          <View style={styles.profileTop}>
+            <Avatar name={`${draft.firstName} ${draft.lastName}`} size={68} />
+            <View style={styles.identity}>
+              <Text style={styles.name}>{draft.firstName} {draft.lastName}</Text>
+              <Text style={styles.handle}>@{draft.nickname}</Text>
+              <Text style={styles.title}>{draft.title}</Text>
+            </View>
+          </View>
+
+          <View style={styles.heroFooter}>
+            <View style={styles.completionBox}>
+              <Text style={styles.completionValue}>{completion}%</Text>
+              <Text style={styles.completionLabel}>profil doluluğu</Text>
+            </View>
+            <View style={styles.heroMeta}>
+              <Text style={styles.metaLabel}>Konum</Text>
+              <Text style={styles.metaValue}>{draft.location}</Text>
+            </View>
           </View>
         </View>
 
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Profil bilgileri</Text>
+          <Badge>{draft.skills.length} yetkinlik</Badge>
+        </View>
+
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Profil bilgileri</Text>
-          <FormInput label="Ad" value={draft.firstName} onChangeText={(firstName) => setDraft({ ...draft, firstName })} />
-          <FormInput label="Soyad" value={draft.lastName} onChangeText={(lastName) => setDraft({ ...draft, lastName })} />
+          <View style={styles.twoColumn}>
+            <FormInput label="Ad" value={draft.firstName} onChangeText={(firstName) => setDraft({ ...draft, firstName })} />
+            <FormInput label="Soyad" value={draft.lastName} onChangeText={(lastName) => setDraft({ ...draft, lastName })} />
+          </View>
           <FormInput label="Nickname" value={draft.nickname} onChangeText={(nickname) => setDraft({ ...draft, nickname })} />
           <FormInput label="Unvan" value={draft.title} onChangeText={(title) => setDraft({ ...draft, title })} />
           <FormInput label="Konum" value={draft.location} onChangeText={(location) => setDraft({ ...draft, location })} />
-          <FormInput label="Kısa bio" value={draft.bio} onChangeText={(bio) => setDraft({ ...draft, bio })} multiline style={styles.textArea} />
+          <FormInput
+            label="Kısa bio"
+            value={draft.bio}
+            onChangeText={(bio) => setDraft({ ...draft, bio })}
+            multiline
+            style={styles.textArea}
+          />
           <PrimaryButton onPress={() => updateProfile(draft)}>Profili Kaydet</PrimaryButton>
         </View>
 
         <View style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>Yetkinlikler</Text>
-            <Badge>{draft.skills.length} seçili</Badge>
+            <View>
+              <Text style={styles.cardTitle}>Yetkinlikler</Text>
+              <Text style={styles.cardHint}>İlk seçtiğin yetkinlik konu kartlarında öne çıkar.</Text>
+            </View>
           </View>
-          <Text style={styles.subtitle}>İlk seçtiğin yetkinlik konularda 1. yetkinlik olarak görünür.</Text>
+
           <View style={styles.skillWrap}>
             {skills.map((skill) => {
               const selected = draft.skills.some((item) => item.id === skill.id);
@@ -89,53 +131,114 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
     paddingBottom: spacing.xxl,
   },
-  header: {
-    alignItems: 'center',
-    backgroundColor: colors.backgroundDeep,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    flexDirection: 'row',
-    gap: spacing.md,
-    padding: spacing.lg,
-    ...shadows.soft,
-  },
-  headerText: {
-    flex: 1,
-  },
-  title: {
-    color: colors.textStrong,
-    fontSize: 25,
-    fontWeight: '900',
-  },
-  subtitle: {
-    color: colors.muted,
-    fontSize: 14,
-    lineHeight: 21,
-    marginTop: 4,
-  },
-  card: {
+  profileHero: {
     backgroundColor: colors.surface,
     borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
     padding: spacing.lg,
-    gap: spacing.md,
+    gap: spacing.lg,
     ...shadows.soft,
   },
-  cardHeader: {
+  profileTop: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: spacing.md,
+  },
+  identity: {
+    flex: 1,
+  },
+  name: {
+    color: colors.textStrong,
+    fontSize: 25,
+    fontWeight: '800',
+  },
+  handle: {
+    color: colors.primaryDark,
+    fontSize: 13,
+    fontWeight: '700',
+    marginTop: 3,
+  },
+  title: {
+    color: colors.muted,
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: spacing.xs,
+  },
+  heroFooter: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  completionBox: {
+    flex: 1,
+    backgroundColor: colors.primaryMist,
+    borderRadius: 8,
+    padding: spacing.md,
+  },
+  completionValue: {
+    color: colors.primaryDark,
+    fontSize: 22,
+    fontWeight: '800',
+  },
+  completionLabel: {
+    color: colors.muted,
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 2,
+  },
+  heroMeta: {
+    flex: 1,
+    backgroundColor: colors.background,
+    borderRadius: 8,
+    padding: spacing.md,
+  },
+  metaLabel: {
+    color: colors.muted,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  metaValue: {
+    color: colors.textStrong,
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 3,
+  },
+  sectionHeader: {
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: spacing.md,
+    paddingHorizontal: spacing.xs,
+  },
+  sectionTitle: {
+    color: colors.textStrong,
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 8,
+    padding: spacing.lg,
+    gap: spacing.md,
+    ...shadows.soft,
+  },
+  twoColumn: {
+    gap: spacing.md,
+  },
+  cardHeader: {
+    gap: spacing.xs,
   },
   cardTitle: {
     color: colors.textStrong,
     fontSize: 19,
-    fontWeight: '900',
+    fontWeight: '800',
+  },
+  cardHint: {
+    color: colors.muted,
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 3,
   },
   textArea: {
-    minHeight: 92,
+    minHeight: 96,
     textAlignVertical: 'top',
     paddingTop: 12,
   },
@@ -145,26 +248,23 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   skillChip: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.background,
     borderRadius: 999,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
+    paddingHorizontal: 13,
+    paddingVertical: 10,
   },
   skillChipSelected: {
     backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   skillText: {
     color: colors.primaryDark,
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   skillTextSelected: {
     color: colors.surface,
   },
   pressed: {
-    opacity: 0.78,
+    opacity: 0.8,
   },
 });

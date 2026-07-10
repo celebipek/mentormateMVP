@@ -1,13 +1,13 @@
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 import { colors } from '../../../src/theme/colors';
 
 const icons: Record<string, string> = {
-  index: 'A',
-  messages: 'M',
-  requests: 'I',
-  profile: 'P',
-  settings: 'S',
+  index: '⌂',
+  messages: '□',
+  requests: '✓',
+  profile: '♙',
+  settings: '⚙',
 };
 
 export default function TabsLayout() {
@@ -15,31 +15,33 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
+        tabBarActiveTintColor: colors.surface,
+        tabBarInactiveTintColor: '#8B8175',
         tabBarIcon: ({ focused, color }) => (
-          <Text
+          <View
             style={{
-              color,
-              backgroundColor: focused ? colors.primarySoft : 'transparent',
-              borderRadius: 999,
-              fontSize: 12,
-              fontWeight: '900',
-              minWidth: 30,
-              overflow: 'hidden',
-              paddingVertical: 5,
-              textAlign: 'center',
+              alignItems: 'center',
+              backgroundColor: focused ? colors.textStrong : 'transparent',
+              borderRadius: 14,
+              height: 36,
+              justifyContent: 'center',
+              marginBottom: 2,
+              width: 56,
             }}
           >
-            {icons[route.name] ?? 'M'}
-          </Text>
+            <Text style={{ color, fontSize: 23, fontWeight: '700' }}>
+              {icons[route.name] ?? '·'}
+            </Text>
+          </View>
         ),
         tabBarStyle: {
-          borderTopColor: colors.border,
           backgroundColor: colors.surface,
-          height: 70,
-          paddingBottom: 9,
+          borderTopWidth: 0,
+          elevation: 0,
+          height: 82,
+          paddingBottom: 10,
           paddingTop: 8,
+          shadowOpacity: 0,
         },
         tabBarLabelStyle: {
           fontSize: 11,

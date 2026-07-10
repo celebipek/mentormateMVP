@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "MentorMate",
+    "name": "mentorMate",
     "slug": "mentormate",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -21,7 +21,8 @@
           "backgroundColor": "#EAF7FF"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize"
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -28,7 +28,7 @@ export const initialProfile: UserProfile = {
   firstName: 'Celebi',
   lastName: 'İpek',
   nickname: 'celebi',
-  title: 'MentorMate Kurucu Kullanıcı',
+  title: 'mentorMate Kurucu Kullanıcı',
   bio: 'Teknoloji, kariyer ve kişisel gelişim konularında mentorluk alışverişine açık.',
   location: 'İstanbul',
   skills: [skills[0], skills[17], skills[6]],
